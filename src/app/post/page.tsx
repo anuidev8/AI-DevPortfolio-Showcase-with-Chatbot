@@ -16,6 +16,11 @@ const jsonLd = { "@context": "https://schema.org", ...breadcrumbJsonLd([{ name: 
 
 const posts = [
   {
+    href: "/post/ai-after-hours-rooftop-podcast-edition",
+    tag: "AI AFTER HOURS · ES",
+    title: "AI After Hours: Rooftop Podcast Edition — 4 voces, 1 noche",
+  },
+  {
     href: "/post/voice-agentic-ui-wellness-services",
     tag: "ALTURA · SERVICES · EN",
     title: "ALTURA Medellín — Voice agents, agentic UI & wellness",
