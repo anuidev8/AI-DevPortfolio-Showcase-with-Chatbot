@@ -4,7 +4,7 @@ import { createCipheriv, randomBytes, scryptSync } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const FILES = ["tracker.html", "marketing.html", "launch-plan.mp4", "launch-plan.jpg"];
+const FILES = ["tracker.html", "marketing.html"];
 const OUT = "src/app/proposal/dystrt/_plan/files";
 const dir = process.argv[2];
 if (!dir) throw new Error("Give the folder with the built pages");
