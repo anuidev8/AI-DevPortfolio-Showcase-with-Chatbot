@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The encrypted DY//STRT plan files are read at request time, so they must ship with the functions.
+  outputFileTracingIncludes: {
+    '/proposal/dystrt/**': ['./src/app/proposal/dystrt/_plan/files/*'],
+  },
   async redirects() {
     return [
       // One canonical host: send the bare domain to www.
