@@ -2,4 +2,4 @@ import { renderPlan } from "../_plan/server";
 
 export const dynamic = "force-dynamic";
 
-export const GET = (request: Request) => renderPlan("tracker", request);
+export const GET = () => renderPlan("tracker");

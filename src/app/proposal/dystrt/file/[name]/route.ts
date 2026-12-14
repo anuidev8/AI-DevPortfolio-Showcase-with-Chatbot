@@ -1,10 +1,9 @@
-import { hasAccess, loadFile } from "../../_plan/server";
+import { loadFile } from "../../_plan/server";
 
 export const dynamic = "force-dynamic";
 
-/** Plan video and poster, behind the same access code. Answers byte ranges, which Safari needs to play video. */
+/** Plan video and poster. Answers byte ranges, which Safari needs to play video. */
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
-  if (!(await hasAccess())) return new Response("Unauthorized", { status: 401 });
   const { name } = await params;
   const file = await loadFile(name);
   if (!file) return new Response("Not found", { status: 404 });
@@ -13,7 +12,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ name
   const headers: Record<string, string> = {
     "content-type": file.type,
     "accept-ranges": "bytes",
-    "cache-control": "private, max-age=3600",
+    "cache-control": "public, max-age=3600",
   };
   const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") ?? "");
   if (!range || (!range[1] && !range[2])) {
